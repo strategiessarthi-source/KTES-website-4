@@ -290,8 +290,40 @@ const INITIAL_FOTOS: SKPPVPhotoItem[] = [
   }
 ];
 
+// Dynamically bundle all images from src/assets/images/MGV Annual Function for Vite & GitHub deployments
+const mgvAnnualFunctionModules = import.meta.glob<string>(
+  '../assets/images/MGV Annual Function/*.{jpg,jpeg,png,webp,gif,JPG,JPEG,PNG,WEBP,GIF}',
+  { eager: true, import: 'default' }
+);
+
+const MGV_ANNUAL_FUNCTION_FOTOS: SKPPVPhotoItem[] = Object.entries(mgvAnnualFunctionModules)
+  .sort(([pathA], [pathB]) =>
+    pathA.localeCompare(pathB, undefined, { numeric: true, sensitivity: 'base' })
+  )
+  .map(([filePath, mediaUrl], index) => {
+    const filename = filePath.split('/').pop() || `mgv-annual-${index + 1}`;
+    const num = index + 1;
+    return {
+      id: `mgv-annual-${num}`,
+      filename,
+      category: 'annual_gathering',
+      titleMr: `एम.जी.व्ही. वार्षिक स्नेहसंमेलन - छायाचित्र ${num}`,
+      titleEn: `MGV Annual Function - Photo ${num}`,
+      descMr: 'महात्मा गांधी विद्यालयाच्या वार्षिक स्नेहसंमेलन व सांस्कृतिक कार्यक्रमातील अविस्मरणीय क्षण.',
+      descEn: 'Memorable moment captured during the MGV Annual Function & Cultural Celebration.',
+      eventDateMr: 'वार्षिक स्नेहसंमेलन',
+      eventDateEn: 'MGV Annual Function',
+      customMediaUrl: mediaUrl
+    };
+  });
+
+const ALL_INITIAL_FOTOS: SKPPVPhotoItem[] = [
+  ...MGV_ANNUAL_FUNCTION_FOTOS,
+  ...INITIAL_FOTOS
+];
+
 export default function SKPPVGallery() {
-  const [photos, setPhotos] = useState<SKPPVPhotoItem[]>(INITIAL_FOTOS);
+  const [photos, setPhotos] = useState<SKPPVPhotoItem[]>(ALL_INITIAL_FOTOS);
   const [selectedCategory, setSelectedCategory] = useState<GalleryCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);

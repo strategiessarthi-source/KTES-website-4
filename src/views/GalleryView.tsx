@@ -14,13 +14,14 @@ import {
   Layers
 } from 'lucide-react';
 import SKPPVGallery from '../components/SKPPVGallery';
+import EMSAnnualGallery from '../components/EMSAnnualGallery';
 
 interface GalleryViewProps {
   galleryItems?: GalleryItem[];
 }
 
 export default function GalleryView({ galleryItems = INITIAL_GALLERY }: GalleryViewProps) {
-  const [activeGallerySection, setActiveGallerySection] = useState<'skppv' | 'general'>('skppv');
+  const [activeGallerySection, setActiveGallerySection] = useState<'skppv' | 'general' | 'ems'>('skppv');
   const [items, setItems] = useState<GalleryItem[]>(galleryItems);
   const [selectedCategory, setSelectedCategory] = useState<
     'all' | 'campus' | 'sports' | 'cultural' | 'events'
@@ -102,13 +103,30 @@ export default function GalleryView({ galleryItems = INITIAL_GALLERY }: GalleryV
             <Layers className="w-4 h-4" />
             <span>२) कनिष्ठ महाविद्यालय व परिसर आर्काइव्ह</span>
           </button>
+
+          <button
+            id="gallery-tab-ems"
+            onClick={() => setActiveGallerySection('ems')}
+            className={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 cursor-pointer ${
+              activeGallerySection === 'ems'
+                ? 'bg-amber-400 text-slate-950 shadow-xl ring-2 ring-amber-300 font-extrabold scale-105'
+                : 'bg-slate-900 border border-white/10 text-slate-300 hover:bg-slate-800'
+            }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>३) EMS (वार्षिक स्नेहसंमेलन)</span>
+          </button>
         </div>
       </section>
 
-      {/* Render SKPPV Gallery or General Gallery */}
+      {/* Render SKPPV Gallery, EMS Annual Gallery, or General Gallery */}
       {activeGallerySection === 'skppv' ? (
         <div className="animate-fadeIn">
           <SKPPVGallery />
+        </div>
+      ) : activeGallerySection === 'ems' ? (
+        <div className="animate-fadeIn">
+          <EMSAnnualGallery />
         </div>
       ) : (
         <div className="space-y-8 animate-fadeIn">
