@@ -9,6 +9,7 @@ import {
   ClassSchedule,
   LibraryBook
 } from '../types';
+import chemistryGuestLectureImg from '../assets/images/mgv college/chemistry guest lecture.jpeg';
 const chairmanImg = '/images/Chairman.png';
 const computerLabImg = '/images/computer_lab.jpg';
 
@@ -316,6 +317,14 @@ export const INITIAL_GALLERY: GalleryItem[] = [
     mediaUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
     mediaType: 'image',
     description: 'Senior secondary students verifying chemical catalysts with teachers.'
+  },
+  {
+    id: 'gal-7',
+    title: 'Chemistry Guest Lecture – Mahatma Gandhi Vidyalaya & Junior College | रसायनशास्त्र अतिथी व्याख्यान – महात्मा गांधी विद्यालय व कनिष्ठ महाविद्यालय',
+    category: 'events',
+    mediaUrl: chemistryGuestLectureImg,
+    mediaType: 'image',
+    description: 'रसायनशास्त्र अतिथी व्याख्यान – महात्मा गांधी विद्यालय व कनिष्ठ महाविद्यालय. Special guest lecture in Chemistry enriching junior college students with expert academic insights.'
   }
 ];
 
